@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrast Connectors – Grammar Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdf6ec;
+    --cream: #f5e9d3;
+    --accent: #c0392b;
+    --gold: #d4943a;
+    --teal: #1a7a70;
+    --light-teal: #e8f5f3;
+    --light-red: #fdecea;
+    --correct: #1a7a70;
+    --wrong: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,.03) 30px,
+      rgba(255,255,255,.03) 60px
+    );
+  }
+  header .label {
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+  }
+  header p {
+    margin-top: .8rem;
+    font-size: 1rem;
+    opacity: .7;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    margin: 2.8rem 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+  }
+  .section-title .num {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    padding: .15rem .55rem;
+    border-radius: 3px;
+  }
+
+  /* ── CONNECTOR CARDS ── */
+  .connector-grid {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent);
+    padding: 1.4rem 1.6rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+  .card.teal { border-color: var(--teal); }
+  .card.gold  { border-color: var(--gold); }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--accent);
+    margin-bottom: .3rem;
+  }
+  .card.teal h3 { color: var(--teal); }
+  .card.gold  h3 { color: var(--gold); }
+
+  .card .type-badge {
+    display: inline-block;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: var(--light-red);
+    color: var(--accent);
+    border-radius: 20px;
+    padding: .1rem .55rem;
+    margin-bottom: .7rem;
+    font-weight: 500;
+  }
+  .card.teal .type-badge { background: var(--light-teal); color: var(--teal); }
+  .card.gold  .type-badge { background: #fdf3e3; color: var(--gold); }
+
+  .card .rule {
+    font-size: .92rem;
+    background: var(--paper);
+    border-radius: 8px;
+    padding: .6rem .9rem;
+    margin: .6rem 0;
+    border: 1px solid var(--cream);
+  }
+  .card .rule strong { color: var(--ink); }
+
+  .card .examples {
+    margin-top: .8rem;
+  }
+  .card .examples p {
+    font-size: .93rem;
+    padding: .3rem 0;
+    border-bottom: 1px dashed #e8e0d4;
+  }
+  .card .examples p:last-child { border-bottom: none; }
+  .card .examples em { color: var(--accent); font-style: normal; font-weight: 500; }
+  .card.teal .examples em { color: var(--teal); }
+  .card.gold  .examples em { color: var(--gold); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    margin-top: 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: .75rem 1rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .compare-table td {
+    padding: .7rem 1rem;
+    border-bottom: 1px solid #ece4d8;
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #faf4eb; }
+  .compare-table .connector-name { font-weight: 500; color: var(--accent); }
+
+  /* ── EXERCISES ── */
+  .exercise-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 14px rgba(0,0,0,.07);
+    border-top: 4px solid var(--gold);
+  }
+  .exercise-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .exercise-box .q-num {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    line-height: 26px;
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 500;
+    margin-right: .5rem;
+    flex-shrink: 0;
+  }
+
+  /* Multiple Choice */
+  .mc-question {
+    margin-bottom: 1.4rem;
+  }
+  .mc-question .stem {
+    font-size: .97rem;
+    margin-bottom: .6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+  }
+  .mc-question .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .4rem;
+    padding-left: 2rem;
+  }
+  @media(max-width:500px){ .mc-question .choices { grid-template-columns: 1fr; } }
+
+  .choice-btn {
+    background: var(--paper);
+    border: 2px solid #ddd5c8;
+    border-radius: 8px;
+    padding: .45rem .9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all .18s;
+    color: var(--ink);
+  }
+  .choice-btn:hover { border-color: var(--gold); background: #fdf3e3; }
+  .choice-btn.correct { background: #e6f6f0; border-color: var(--correct); color: var(--correct); font-weight: 500; }
+  .choice-btn.wrong   { background: var(--light-red); border-color: var(--wrong); color: var(--wrong); }
+  .choice-btn:disabled { cursor: default; }
+
+  /* Fill in the blank */
+  .fitb-question {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    font-size: .95rem;
+  }
+  .fitb-question input {
+    border: 2px solid #ccc5b8;
+    border-radius: 7px;
+    padding: .3rem .7rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    width: 160px;
+    outline: none;
+    transition: border .18s;
+    background: var(--paper);
+  }
+  .fitb-question input:focus { border-color: var(--gold); }
+  .fitb-question input.correct { border-color: var(--correct); background: #e6f6f0; color: var(--correct); }
+  .fitb-question input.wrong   { border-color: var(--wrong); background: var(--light-red); color: var(--wrong); }
+
+  /* Rewrite */
+  .rewrite-question {
+    margin-bottom: 1.4rem;
+  }
+  .rewrite-question .prompt {
+    font-size: .95rem;
+    margin-bottom: .5rem;
+    display: flex;
+    gap: .4rem;
+    align-items: flex-start;
+  }
+  .rewrite-question textarea {
+    width: 100%;
+    border: 2px solid #ccc5b8;
+    border-radius: 9px;
+    padding: .6rem .9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    resize: vertical;
+    min-height: 70px;
+    outline: none;
+    background: var(--paper);
+    transition: border .18s;
+    margin-left: 2rem;
+    width: calc(100% - 2rem);
+  }
+  .rewrite-question textarea:focus { border-color: var(--teal); }
+  .rewrite-question .model-answer {
+    display: none;
+    margin-left: 2rem;
+    margin-top: .4rem;
+    background: var(--light-teal);
+    border-radius: 8px;
+    padding: .5rem .9rem;
+    font-size: .88rem;
+    color: var(--teal);
+    border-left: 3px solid var(--teal);
+  }
+  .rewrite-question .model-answer.visible { display: block; }
+
+  /* Check / Submit buttons */
+  .check-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 8px;
+    padding: .55rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: .8rem;
+    transition: background .2s;
+  }
+  .check-btn:hover { background: var(--accent); }
+
+  .show-btn {
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+    border-radius: 8px;
+    padding: .45rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    cursor: pointer;
+    margin-top: .7rem;
+    transition: all .18s;
+  }
+  .show-btn:hover { background: var(--teal); color: #fff; }
+
+  /* Score banner */
+  .score-banner {
+    display: none;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .score-banner.visible { display: block; }
+  .score-banner span { color: var(--gold); font-size: 1.4rem; }
+
+  /* ── TIP BOX ── */
+  .tip {
+    background: linear-gradient(135deg, #fdf3e3, #fdf6ec);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    border-left: 5px solid var(--gold);
+    margin: 1.2rem 0;
+    font-size: .92rem;
+  }
+  .tip strong { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  hr.fancy {
+    border: none;
+    border-top: 2px dashed #ddd5c8;
+    margin: 2.5rem 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="label">English Grammar</p>
+  <h1>Contrast Connectors</h1>
+  <p>Master <em>despite, in spite of, although, even though</em> — with clear rules, examples & interactive exercises.</p>
+</header>
+
+<main>
+
+  <!-- ═══════════════ SECTION 1: LESSON ═══════════════ -->
+  <h2 class="section-title"><span class="num">1</span> The Connectors Explained</h2>
+
+  <div class="connector-grid">
+
+    <!-- DESPITE -->
+    <div class="card">
+      <h3>Despite</h3>
+      <span class="type-badge">Preposition</span>
+      <div class="rule">
+        <strong>Structure:</strong> Despite + noun / noun phrase / -ing verb
+      </div>
+      <div class="examples">
+        <p><em>Despite</em> the rain, we went for a walk.</p>
+        <p><em>Despite</em> being tired, she finished the project.</p>
+        <p><em>Despite</em> his hard work, he failed the exam.</p>
+      </div>
+    </div>
+
+    <!-- IN SPITE OF -->
+    <div class="card teal">
+      <h3>In spite of</h3>
+      <span class="type-badge">Preposition</span>
+      <div class="rule">
+        <strong>Structure:</strong> In spite of + noun / noun phrase / -ing verb
+      </div>
+      <div class="examples">
+        <p><em>In spite of</em> the noise, she slept well.</p>
+        <p><em>In spite of</em> studying hard, he couldn't pass.</p>
+        <p><em>In spite of</em> her fear, she gave the speech.</p>
+      </div>
+    </div>
+
+    <!-- ALTHOUGH -->
+    <div class="card gold">
+      <h3>Although</h3>
+      <span class="type-badge">Conjunction</span>
+      <div class="rule">
+        <strong>Structure:</strong> Although + subject + verb (full clause)
+      </div>
+      <div class="examples">
+        <p><em>Although</em> it was raining, we went for a walk.</p>
+        <p><em>Although</em> she was tired, she finished the project.</p>
+        <p><em>Although</em> he worked hard, he failed the exam.</p>
+      </div>
+    </div>
+
+    <!-- EVEN THOUGH -->
+    <div class="card">
+      <h3>Even though</h3>
+      <span class="type-badge">Conjunction – Stronger emphasis</span>
+      <div class="rule">
+        <strong>Structure:</strong> Even though + subject + verb (full clause)
+      </div>
+      <div class="examples">
+        <p><em>Even though</em> it was freezing, he swam in the lake.</p>
+        <p><em>Even though</em> she knew the answer, she said nothing.</p>
+        <p><em>Even though</em> they had little money, they were happy.</p>
+      </div>
+    </div>
+
+  </div><!-- /connector-grid -->
+
+  <div class="tip">
+    <strong>💡 Key Difference:</strong> <em>Despite</em> and <em>In spite of</em> are interchangeable — they mean the same thing and follow the same grammar rule. <em>Although</em> and <em>Even though</em> are also interchangeable conjunctions, but <strong>even though</strong> expresses stronger surprise or emphasis.
+  </div>
+
+  <!-- ═══════════════ SECTION 2: COMPARISON TABLE ═══════════════ -->
+  <h2 class="section-title"><span class="num">2</span> Side-by-Side Comparison</h2>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Connector</th>
+        <th>Type</th>
+        <th>Followed by</th>
+        <th>Emphasis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="connector-name">Despite</td>
+        <td>Preposition</td>
+        <td>Noun / -ing</td>
+        <td>Neutral</td>
+      </tr>
+      <tr>
+        <td class="connector-name" style="color:var(--teal)">In spite of</td>
+        <td>Preposition</td>
+        <td>Noun / -ing</td>
+        <td>Neutral</td>
+      </tr>
+      <tr>
+        <td class="connector-name" style="color:var(--gold)">Although</td>
+        <td>Conjunction</td>
+        <td>Full clause (S + V)</td>
+        <td>Neutral</td>
+      </tr>
+      <tr>
+        <td class="connector-name">Even though</td>
+        <td>Conjunction</td>
+        <td>Full clause (S + V)</td>
+        <td>Strong / Surprising</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <strong>⚠️ Common Mistake:</strong> Never write <em>"Despite that she was tired…"</em> or <em>"Although her tiredness…"</em>. Use <strong>despite/in spite of + noun</strong>, and <strong>although/even though + clause</strong>.
+  </div>
+
+  <hr class="fancy">
+
+  <!-- ═══════════════ SECTION 3: EXERCISE A ═══════════════ -->
+  <h2 class="section-title"><span class="num">3</span> Exercises</h2>
+
+  <!-- ── EXERCISE A: Multiple Choice (6 questions) ── -->
+  <div class="exercise-box">
+    <h4>Exercise A – Choose the correct connector <span style="font-size:.8rem;font-weight:300;color:#999">(6 questions)</span></h4>
+
+    <div class="mc-question" id="mc1">
+      <div class="stem"><span class="q-num">1</span> _____ the heavy traffic, she arrived on time.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc1')">Despite</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc1')">Although</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc1')">Even though</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc1')">Because of</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mc2">
+      <div class="stem"><span class="q-num">2</span> _____ he was exhausted, he kept working.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc2')">Despite</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc2')">Even though</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc2')">In spite of</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc2')">Because</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mc3">
+      <div class="stem"><span class="q-num">3</span> _____ not having any experience, she got the job.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc3')">Although</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc3')">Even though</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc3')">In spite of</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc3')">However</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mc4">
+      <div class="stem"><span class="q-num">4</span> _____ the movie was long, everyone enjoyed it.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc4')">Although</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc4')">Despite</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc4')">In spite of</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc4')">Because</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mc5">
+      <div class="stem"><span class="q-num">5</span> _____ knowing she was wrong, she refused to apologise.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc5')">Although</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc5')">Despite</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc5')">Even though</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc5')">However</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mc6">
+      <div class="stem"><span class="q-num">6</span> _____ the warnings from doctors, he continued to smoke.</div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc6')">Although</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc6')">Even though</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'mc6')">In spite of</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'mc6')">Because of</button>
+      </div>
+    </div>
+
+    <div class="score-banner" id="mc-score"></div>
+  </div>
+
+  <!-- ── EXERCISE B: Fill in the Blank (7 questions) ── -->
+  <div class="exercise-box">
+    <h4>Exercise B – Fill in the blank with the correct connector <span style="font-size:.8rem;font-weight:300;color:#999">(7 questions)</span></h4>
+    <p style="font-size:.85rem;color:#888;margin-bottom:1rem;">Use: <em>despite / in spite of / although / even though</em></p>
+
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">1</span>
+      <input type="text" id="f1" placeholder="…"> the cold weather, the children played outside.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">2</span>
+      <input type="text" id="f2" placeholder="…"> she had studied all night, she forgot the answers.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">3</span>
+      He passed the test <input type="text" id="f3" placeholder="…"> not studying at all.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">4</span>
+      <input type="text" id="f4" placeholder="…"> they argued a lot, they remained close friends.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">5</span>
+      <input type="text" id="f5" placeholder="…"> his efforts, the project failed.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">6</span>
+      She kept smiling <input type="text" id="f6" placeholder="…"> she was in great pain.
+    </div>
+    <div class="fitb-question"><span class="q-num" style="background:var(--teal)">7</span>
+      <input type="text" id="f7" placeholder="…"> the high cost of living, many people still prefer to live in the city.
+    </div>
+
+    <button class="check-btn" onclick="checkFitb()">Check Answers</button>
+    <div class="score-banner" id="fitb-score"></div>
+  </div>
+
+  <!-- ── EXERCISE C: Error Correction (4 questions) ── -->
+  <div class="exercise-box">
+    <h4>Exercise C – Spot &amp; correct the error <span style="font-size:.8rem;font-weight:300;color:#999">(4 questions)</span></h4>
+    <p style="font-size:.85rem;color:#888;margin-bottom:1rem;">Each sentence has one grammar error. Click the correct version.</p>
+
+    <div class="mc-question" id="ec1">
+      <div class="stem"><span class="q-num">1</span> <em>Despite she was tired, she kept working.</em></div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec1')">Despite tired, she kept working.</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'ec1')">Although she was tired, she kept working.</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec1')">In spite of she was tired, she kept working.</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="ec2">
+      <div class="stem"><span class="q-num">2</span> <em>Although her hard work, she didn't succeed.</em></div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec2')">Even though her hard work, she didn't succeed.</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'ec2')">Despite her hard work, she didn't succeed.</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec2')">Although of her hard work, she didn't succeed.</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="ec3">
+      <div class="stem"><span class="q-num">3</span> <em>In spite of he was late, the teacher let him in.</em></div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'ec3')">Even though he was late, the teacher let him in.</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec3')">In spite of late, the teacher let him in.</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec3')">Despite of he was late, the teacher let him in.</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="ec4">
+      <div class="stem"><span class="q-num">4</span> <em>Even though of the noise, he fell asleep immediately.</em></div>
+      <div class="choices">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec4')">Even though the noise, he fell asleep immediately.</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'ec4')">Despite the noise, he fell asleep immediately.</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'ec4')">Although of the noise, he fell asleep immediately.</button>
+      </div>
+    </div>
+
+    <div class="score-banner" id="ec-score"></div>
+  </div>
+
+  <!-- ── EXERCISE D: Rewrite (3 questions) ── -->
+  <div class="exercise-box" style="border-top-color:var(--teal)">
+    <h4>Exercise D – Rewrite using the connector given <span style="font-size:.8rem;font-weight:300;color:#999">(3 questions)</span></h4>
+    <p style="font-size:.85rem;color:#888;margin-bottom:1rem;">Keep the meaning the same. Write your answer, then click "Show Answer" to compare.</p>
+
+    <div class="rewrite-question">
+      <div class="prompt"><span class="q-num" style="background:var(--teal)">1</span>
+        <em>Although it was very hot, they went jogging.</em> → Rewrite using <strong>Despite</strong>
+      </div>
+      <textarea placeholder="Despite…"></textarea>
+      <button class="show-btn" onclick="showAnswer(this)">Show Answer</button>
+      <div class="model-answer">✅ Despite the intense heat, they went jogging. <em>(or: Despite it being very hot…)</em></div>
+    </div>
+
+    <div class="rewrite-question">
+      <div class="prompt"><span class="q-num" style="background:var(--teal)">2</span>
+        <em>Despite failing twice, he tried again.</em> → Rewrite using <strong>Even though</strong>
+      </div>
+      <textarea placeholder="Even though…"></textarea>
+      <button class="show-btn" onclick="showAnswer(this)">Show Answer</button>
+      <div class="model-answer">✅ Even though he had failed twice, he tried again.</div>
+    </div>
+
+    <div class="rewrite-question">
+      <div class="prompt"><span class="q-num" style="background:var(--teal)">3</span>
+        <em>Even though the food was expensive, they ordered it.</em> → Rewrite using <strong>In spite of</strong>
+      </div>
+      <textarea placeholder="In spite of…"></textarea>
+      <button class="show-btn" onclick="showAnswer(this)">Show Answer</button>
+      <div class="model-answer">✅ In spite of the food being expensive, they ordered it. <em>(or: In spite of the high price…)</em></div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE E: True / False + Justify (3 questions) ── -->
+  <div class="exercise-box" style="border-top-color:var(--accent)">
+    <h4>Exercise E – True or False? <span style="font-size:.8rem;font-weight:300;color:#999">(3 questions — click your answer)</span></h4>
+    <p style="font-size:.85rem;color:#888;margin-bottom:1rem;">Decide if each sentence is grammatically <strong>correct</strong> or <strong>incorrect</strong>.</p>
+
+    <div class="mc-question" id="tf1">
+      <div class="stem"><span class="q-num">1</span> <em>"Despite the fact that she was nervous, she gave a great presentation."</em></div>
+      <div class="choices" style="grid-template-columns:1fr 1fr">
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'tf1')">✅ Correct</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'tf1')">❌ Incorrect</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="tf2">
+      <div class="stem"><span class="q-num">2</span> <em>"Although her determination, she couldn't lift the box."</em></div>
+      <div class="choices" style="grid-template-columns:1fr 1fr">
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'tf2')">✅ Correct</button>
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'tf2')">❌ Incorrect</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="tf3">
+      <div class="stem"><span class="q-num">3</span> <em>"In spite of working overtime every day, he never complained."</em></div>
+      <div class="choices" style="grid-template-columns:1fr 1fr">
+        <button class="choice-btn" data-correct="true"  onclick="mcAnswer(this,'tf3')">✅ Correct</button>
+        <button class="choice-btn" data-correct="false" onclick="mcAnswer(this,'tf3')">❌ Incorrect</button>
+      </div>
+    </div>
+
+    <div class="score-banner" id="tf-score"></div>
+  </div>
+
+  <!-- ── GRAND TOTAL ── -->
+  <div style="background:var(--ink);color:var(--paper);border-radius:14px;padding:1.5rem 2rem;text-align:center;margin-top:.5rem;">
+    <p style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.3rem;">Total: <span style="color:var(--gold)">20 exercises</span> across 5 activity types</p>
+    <p style="font-size:.85rem;opacity:.65;">Exercise A (6) · Exercise B (7) · Exercise C (4) · Exercise D (3) · Exercise E (3) · Error Correction (4)</p>
+  </div>
+
+</main>
+
+<script>
+  // ── Multiple Choice Logic (shared by A, C, E) ──
+  function mcAnswer(btn, groupId) {
+    const group = document.getElementById(groupId);
+    const allBtns = group.querySelectorAll('.choice-btn');
+    allBtns.forEach(b => b.disabled = true);
+    if (btn.dataset.correct === 'true') {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      allBtns.forEach(b => { if (b.dataset.correct === 'true') b.classList.add('correct'); });
+    }
+    updateGroupScore(groupId);
+  }
+
+  function updateGroupScore(triggeredId) {
+    // Exercise A score
+    const mcGroups = ['mc1','mc2','mc3','mc4','mc5','mc6'];
+    checkGroupDone(mcGroups, 'mc-score');
+
+    // Exercise C score
+    const ecGroups = ['ec1','ec2','ec3','ec4'];
+    checkGroupDone(ecGroups, 'ec-score');
+
+    // Exercise E score
+    const tfGroups = ['tf1','tf2','tf3'];
+    checkGroupDone(tfGroups, 'tf-score');
+  }
+
+  function checkGroupDone(ids, bannerId) {
+    let answered = 0, correct = 0;
+    ids.forEach(id => {
+      const g = document.getElementById(id);
+      if (!g) return;
+      const chosen = g.querySelector('.choice-btn.correct, .choice-btn.wrong');
+      if (chosen) {
+        answered++;
+        if (chosen.classList.contains('correct')) correct++;
+      }
+    });
+    if (answered === ids.length) {
+      const banner = document.getElementById(bannerId);
+      banner.innerHTML = `Score: <span>${correct}/${ids.length}</span> — ${correct === ids.length ? '🎉 Perfect!' : 'Review the ones in red and try again!'}`;
+      banner.classList.add('visible');
+    }
+  }
+
+  // ── Fill in the Blank Logic ──
+  const fitbAnswers = {
+    f1: ['despite','in spite of'],
+    f2: ['although','even though'],
+    f3: ['despite','in spite of'],
+    f4: ['although','even though'],
+    f5: ['despite','in spite of'],
+    f6: ['although','even though'],
+    f7: ['despite','in spite of'],
+  };
+
+  function checkFitb() {
+    let correct = 0;
+    Object.keys(fitbAnswers).forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const val = input.value.trim().toLowerCase();
+      input.classList.remove('correct','wrong');
+      if (fitbAnswers[id].includes(val)) {
+        input.classList.add('correct'); correct++;
+      } else {
+        input.classList.add('wrong');
+      }
+    });
+    const banner = document.getElementById('fitb-score');
+    const total = Object.keys(fitbAnswers).length;
+    banner.innerHTML = `Score: <span>${correct}/${total}</span> — ${correct === total ? '🎉 Excellent!' : 'Review the highlighted ones and try again!'}`;
+    banner.classList.add('visible');
+  }
+
+  // ── Show Model Answer ──
+  function showAnswer(btn) {
+    const answer = btn.nextElementSibling;
+    answer.classList.toggle('visible');
+    btn.textContent = answer.classList.contains('visible') ? 'Hide Answer' : 'Show Answer';
+  }
+</script>
+</body>
+</html>
